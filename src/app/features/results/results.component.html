@@ -1,0 +1,91 @@
+<div class="container py-4" *ngIf="summary">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card clean-card p-4 equal-card summary-card text-center">
+        <h3 class="fw-bold mb-2">Your Result</h3>
+        <!-- <h1 class="score fw-bold score-animate mt-3">{{ animatedScore }}</h1>
+      <p class="score-label">Score</p> -->
+        <div class="stats-grid mt-3">
+          <div class="stat-box">
+            <p class="stat-number text-success">{{ summary.correct }}</p>
+            <p class="stat-label">Correct</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-number text-danger">{{ summary.wrong }}</p>
+            <p class="stat-label">Wrong</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-number text-secondary">{{ summary.skipped }}</p>
+            <p class="stat-label">Skipped</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-number text-primary">{{ summary.score }}</p>
+            <p class="stat-label">Total</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-outline-primary w-100 mt-2"
+            (click)="retakeQuiz()"
+          >
+            Retake Quiz
+          </button>
+          <button class="btn btn-success w-100 mt-2" (click)="downloadPDF()">
+            Download Report
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card clean-card equal-card p-4 text-center">
+        <h5 class="fw-bold mb-3">Accuracy</h5>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card clean-card equal-card p-4 text-center">
+        <h5 class="fw-bold mb-3">Performance</h5>
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <h4 class="fw-bold">Question Review</h4>
+      <button
+        class="btn btn-sm btn-warning"
+        (click)="showWrongOnly = !showWrongOnly"
+      >
+        {{ showWrongOnly ? "Show All Questions" : "Show Only Wrong" }}
+      </button>
+    </div>
+    <div
+      *ngFor="let q of questions; let i = index"
+      class="review-box mb-4 p-4 border rounded"
+      [hidden]="
+        showWrongOnly &&
+        getStatus(answers[i].givenAnswer, q.correctAns) !== 'wrong'
+      "
+    >
+      <h5 class="fw-semibold">Q{{ q.qNo }}. {{ q.question }}</h5>
+      <p>
+        <strong>Status:</strong>
+        <span
+          class="status-label"
+          [ngClass]="getStatusClass(answers[i].givenAnswer, q.correctAns)"
+        >
+          {{ getStatus(answers[i].givenAnswer, q.correctAns) | uppercase }}
+        </span>
+      </p>
+      <p>
+        <strong>Your Answer:</strong> {{ answers[i].givenAnswer ?? "Skipped" }}
+      </p>
+      <p><strong>Correct Answer:</strong> {{ q.correctAns }}</p>
+      <div class="alert alert-info mt-2">
+        <strong>Explanation:</strong> {{ q.Explaination }}
+      </div>
+    </div>
+    <a routerLink="/" class="btn btn-primary mt-3">Go Home</a>
+  </div>
+</div>

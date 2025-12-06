@@ -1,0 +1,75 @@
+<div class="container py-4">
+  <div class="card shadow p-4">
+    <h3 class="mb-3">Admin Question Upload</h3>
+    <form [formGroup]="quizForm">
+      <div class="mb-3">
+        <label class="form-label">Subject Name</label>
+        <input type="text" class="form-control" formControlName="subjectName" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Created By</label>
+        <input type="text" class="form-control" formControlName="createdBy" />
+      </div>
+      <hr />
+      <div formArrayName="questions">
+        <div
+          *ngFor="let q of questionsArray.controls; let i = index"
+          [formGroupName]="i"
+          class="mb-4 p-3 border rounded"
+        >
+          <div class="d-flex justify-content-between">
+            <h5>Question {{ i + 1 }}</h5>
+            <button
+              class="btn btn-danger btn-sm"
+              (click)="removeQuestion(i)"
+              *ngIf="questionsArray.length > 1"
+            >
+              X
+            </button>
+          </div>
+          <input
+            type="text"
+            class="form-control mb-2"
+            placeholder="Enter question..."
+            formControlName="question"
+          />
+          <div formArrayName="options" class="row">
+            <div
+              class="col-md-6"
+              *ngFor="let opt of getOptions(i).controls; let j = index"
+            >
+              <input
+                type="text"
+                class="form-control mb-2"
+                placeholder="Option {{ j + 1 }}"
+                [formControlName]="j"
+              />
+            </div>
+          </div>
+          <input
+            type="text"
+            class="form-control mb-2"
+            formControlName="correctAns"
+            placeholder="Correct option index (0-3)"
+          />
+          <textarea
+            class="form-control"
+            formControlName="Explaination"
+            placeholder="Explaination"
+          ></textarea>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="btn btn-secondary mb-3"
+        (click)="addQuestion()"
+      >
+        + Add Question
+      </button>
+      <br />
+      <button type="button" class="btn btn-success" (click)="upload()">
+        Upload Quiz
+      </button>
+    </form>
+  </div>
+</div>
